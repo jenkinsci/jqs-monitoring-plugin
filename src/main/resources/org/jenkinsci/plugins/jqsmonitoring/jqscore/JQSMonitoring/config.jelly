@@ -8,6 +8,7 @@
 		<l:header title="JQS Monitoring" />
 		<st:include page="sidepanel.jelly" />
 		<l:main-panel>
+			<st:adjunct includes="org.jenkinsci.plugins.jqsmonitoring.jqscore.JQSMonitoring.config-resources" />
 			<h1>${%JQS Configuration Page}</h1>
 			<form
 				action="${rootURL}/jqs-monitoring/configSubmit"
@@ -127,7 +128,8 @@
 								max="65"
 								value="${it.getLocalConfig().getHistogramWidth()}"
 								step="1"
-								onchange="widthValue(this.value)" />
+								class="jqs-range-input"
+								data-range-target="wrange" />
 							<span id="wrange"> ${it.getLocalConfig().getHistogramWidth()} </span>
 						</td>
 					</tr>
@@ -142,17 +144,12 @@
 								max="1200"
 								value="${it.getLocalConfig().getHistogramHeight()}"
 								step="10"
-								onchange="heightValue(this.value)" />
+								class="jqs-range-input"
+								data-range-target="hrange" />
 							<span id="hrange"> ${it.getLocalConfig().getHistogramHeight()} </span>
 						</td>
 					</tr>
 				</table>
-				<script type="text/javascript"> function widthValue(newValue) {
-					document.getElementById("wrange").innerHTML=newValue; } 
-				</script>
-				<script type="text/javascript"> function heightValue(newValue) {
-					document.getElementById("hrange").innerHTML=newValue; } 
-				</script>
 				<table>
 					<tr>
 						<td> ${%Histogram background color} 
